@@ -1,0 +1,53 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# OS/image build outputs
+build/
+out/
+artifacts/
+*.iso
+*.qcow2
+*.raw
+*.img
+
+# Frontend dependencies and build output (FRONTEND_HANDOFF.md)
+node_modules/
+dist/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Local infrastructure state
+.env
+.env.*
+!.env.example
+*.log
+*.pid
+*.pem
+*.key
+*.p12
+*.pfx
+.terraform/
+terraform.tfstate
+terraform.tfstate.*
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.tmp
+
+# Confidential source material is prohibited, not merely ignored.
+founder-vault/
+founder-private/
+review-staging/
+harmonycare_TPS.md
+harmonycare_Evidence_Register.md
+harmonycare_Evidence_Register.xlsx
+
+Nov[a]OR_TPS.md
+Nov[a]OR_Evidence_Register.*

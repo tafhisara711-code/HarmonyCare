@@ -1,0 +1,13 @@
+/.next/
+/.npm-cache/
+/next-env.d.ts
+/playwright-report/
+/test-results/
+
+# Check in the four screenshots selected for layout review.
+!/artifacts/
+/artifacts/*
+!/artifacts/coordinator.png
+!/artifacts/ward.png
+!/artifacts/administrator.png
+!/artifacts/administrator-offline.png

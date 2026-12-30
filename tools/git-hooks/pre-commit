@@ -1,0 +1,21 @@
+#!/bin/sh
+# Classification: SHARED_ENGINEERING
+#
+# Runs tools/verify-boundary.ps1 over the working tree and the staged index
+# before each commit. A violation, or a check that cannot run, stops the
+# commit.
+#
+# Enable once per clone:  git config core.hooksPath tools/git-hooks
+# See tools/README.md and docs/decisions/0002-local-repository-boundary-checks.md.
+
+root=$(git rev-parse --show-toplevel) || exit 2
+script="$root/tools/verify-boundary.ps1"
+
+if command -v pwsh >/dev/null 2>&1; then
+    exec pwsh -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$script"
+elif command -v powershell.exe >/dev/null 2>&1; then
+    exec powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$script"
+fi
+
+echo "pre-commit: PowerShell was not found, so the boundary check could not run. Commit stopped." >&2
+exit 2

@@ -1,0 +1,22 @@
+#!/bin/sh
+# Classification: SHARED_ENGINEERING
+#
+# Runs tools/verify-boundary.ps1 -History before each push: the working tree,
+# the index, every path in reachable history, and every stored object. A
+# violation, or a check that cannot run, stops the push. If a finding is
+# already in history, do not push, rewrite, or delete it; follow SECURITY.md.
+#
+# Enable once per clone:  git config core.hooksPath tools/git-hooks
+# See tools/README.md and docs/decisions/0002-local-repository-boundary-checks.md.
+
+root=$(git rev-parse --show-toplevel) || exit 2
+script="$root/tools/verify-boundary.ps1"
+
+if command -v pwsh >/dev/null 2>&1; then
+    exec pwsh -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$script" -History
+elif command -v powershell.exe >/dev/null 2>&1; then
+    exec powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$script" -History
+fi
+
+echo "pre-push: PowerShell was not found, so the boundary check could not run. Push stopped." >&2
+exit 2

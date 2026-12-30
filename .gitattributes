@@ -1,0 +1,28 @@
+# Classification: SHARED_ENGINEERING
+#
+# Store and check out the exact bytes of every file on every platform,
+# whatever core.autocrlf is set to. Files are admitted to this repository by
+# exact content hash; end-of-line conversion would make the bytes on disk
+# differ from the bytes that were approved and committed.
+# Rationale: docs/decisions/0001-byte-exact-repository-storage.md
+
+* -text
+
+# Formats that must never be diffed or merged as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.gz binary
+*.tgz binary
+*.xz binary
+*.zst binary
+*.zip binary
+*.tar binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary

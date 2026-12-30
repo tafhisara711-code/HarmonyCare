@@ -1,0 +1,10 @@
+# Classification: SHARED_ENGINEERING
+#
+# Exact toolchain pin, per the OD-005 recommendation (Proposed). Changing it is
+# a reviewed change. Distribution-packaged toolchains (for example Ubuntu's
+# /usr/bin/cargo) ignore this file; check `rustc --version` matches.
+
+[toolchain]
+channel = "1.100.0"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

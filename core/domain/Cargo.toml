@@ -1,0 +1,23 @@
+# Classification: SHARED_ENGINEERING
+
+[package]
+name = "harmonycare-domain"
+description = "harmonyCare Core domain logic (development slice): no I/O, transport or persistence."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+chrono = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+uuid = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+
+[lints]
+workspace = true
